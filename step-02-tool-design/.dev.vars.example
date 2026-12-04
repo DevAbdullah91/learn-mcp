@@ -1,0 +1,2 @@
+# Step 02 uses Workers KV (NOTES binding) and requires no secrets.
+# Add local development environment variables here if needed in later steps (never commit .dev.vars).
