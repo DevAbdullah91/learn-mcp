@@ -1,0 +1,4 @@
+# Generate a 32+ byte secret with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret-for-local-dev
+# Optional override; when omitted, the Worker derives the origin from each request URL.
+# BETTER_AUTH_URL=http://localhost:8787
