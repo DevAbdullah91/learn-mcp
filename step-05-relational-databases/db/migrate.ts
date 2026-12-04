@@ -1,0 +1,89 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { Client } from "pg";
+
+async function loadDatabaseUrl(): Promise<string> {
+  if (process.env.DIRECT_DATABASE_URL) return process.env.DIRECT_DATABASE_URL;
+  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
+
+  const devVarsPath = path.join(import.meta.dirname, "..", ".dev.vars");
+  try {
+    const raw = await fs.readFile(devVarsPath, "utf8");
+    const vars = new Map<string, string>();
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq <= 0) continue;
+      const key = trimmed.slice(0, eq).trim();
+      const val = trimmed.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+      vars.set(key, val);
+    }
+    const url = vars.get("DIRECT_DATABASE_URL") ?? vars.get("DATABASE_URL");
+    if (url) return url;
+  } catch {
+    // Ignore missing .dev.vars if env vars were provided directly.
+  }
+
+  throw new Error(
+    "Missing DATABASE_URL (or DIRECT_DATABASE_URL). Set it in environment variables or .dev.vars.",
+  );
+}
+
+async function main() {
+  const databaseUrl = await loadDatabaseUrl();
+  const migrationsDir = path.join(import.meta.dirname, "migrations");
+  const files = (await fs.readdir(migrationsDir))
+    .filter((f) => f.endsWith(".sql"))
+    .sort();
+
+  const client = new Client({ connectionString: databaseUrl });
+  client.on("error", (err) => {
+    console.error("Postgres migration client error:", err);
+  });
+
+  await client.connect();
+  try {
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS public.schema_migrations (
+        filename TEXT PRIMARY KEY,
+        applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
+      );
+    `);
+
+    const appliedRows = await client.query<{ filename: string }>(
+      "SELECT filename FROM public.schema_migrations;",
+    );
+    const applied = new Set(appliedRows.rows.map((r) => r.filename));
+
+    for (const file of files) {
+      if (applied.has(file)) {
+        console.log(`skip  ${file} (already applied)`);
+        continue;
+      }
+
+      const sql = await fs.readFile(path.join(migrationsDir, file), "utf8");
+      console.log(`apply ${file}...`);
+      await client.query("BEGIN");
+      try {
+        await client.query(sql);
+        await client.query(
+          "INSERT INTO public.schema_migrations (filename) VALUES ($1);",
+          [file],
+        );
+        await client.query("COMMIT");
+        console.log(`done  ${file}`);
+      } catch (err) {
+        await client.query("ROLLBACK").catch(() => {});
+        throw err;
+      }
+    }
+  } finally {
+    await client.end().catch(() => {});
+  }
+}
+
+main().catch((err) => {
+  console.error("Migration failed:", err);
+  process.exitCode = 1;
+});
