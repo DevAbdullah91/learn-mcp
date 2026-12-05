@@ -1,0 +1,6 @@
+# Generate a 32+ byte secret with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret-for-local-dev
+# Neon Postgres connection string (set via `npx wrangler secret put DATABASE_URL` in production)
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
+# Optional override; when omitted, the Worker derives the origin from each request URL.
+# BETTER_AUTH_URL=http://localhost:8787
