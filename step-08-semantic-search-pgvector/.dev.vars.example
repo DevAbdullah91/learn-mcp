@@ -1,0 +1,16 @@
+# Generate a 32+ byte secret with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret-for-local-dev
+# Owner connection string for local migration scripts only; never set it on the deployed Worker.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
+# Owner URL for the dedicated company's database; migration and embed scripts only.
+TENANT_DATABASE_URL_HYPERDRIVE_TENANT_DEMO=postgresql://USER:PASSWORD@HOST/tenant_demo?sslmode=require
+# Connector-role URLs for local Hyperdrive emulation; use Step 08's new branch.
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_app:PASSWORD@HOST/neondb?sslmode=require
+CONNECTOR_DATABASE_URL=postgresql://stockroom_app:PASSWORD@HOST/neondb?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_TENANT_DEMO=postgresql://stockroom_app:PASSWORD@HOST/tenant_demo?sslmode=require
+CONNECTOR_PASSWORD=replace-with-the-connector-role-password
+# Only the local embed/eval scripts use this Workers AI token. Never name it CLOUDFLARE_API_TOKEN.
+CLOUDFLARE_ACCOUNT_ID=replace-with-your-account-id
+WORKERS_AI_API_TOKEN=replace-with-a-workers-ai-run-token
+# Optional override; when omitted, the Worker derives the origin from each request URL.
+# BETTER_AUTH_URL=http://localhost:8787

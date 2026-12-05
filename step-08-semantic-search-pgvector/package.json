@@ -1,0 +1,39 @@
+{
+  "name": "learn-mcp-step-08",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "wrangler types && tsc",
+    "db:migrate": "tsx db/migrate.ts",
+    "db:migrate:all": "tsx db/migrate-all.ts",
+    "db:seed": "tsx db/seed.ts",
+    "embed": "tsx db/embed.ts",
+    "eval:retrieval": "tsx evals/retrieval.ts",
+    "db:explain": "tsx db/explain.ts",
+    "tenant:register": "tsx db/register-enterprise.ts",
+    "verify:retrieval": "tsx db/verify-retrieval.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "better-auth": "1.7.29",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.169.0"
+  }
+}

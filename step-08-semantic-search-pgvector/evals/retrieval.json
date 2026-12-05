@@ -1,0 +1,14 @@
+[
+  { "company": "shared", "question": "What is the biggest discount on a first order for a new customer?", "document": "discounts", "line": 1 },
+  { "company": "shared", "question": "How much can a repeat customer save on an order above 500?", "document": "discounts", "line": 2 },
+  { "company": "shared", "question": "Can a buyer bring back unopened goods after three weeks?", "document": "returns", "line": 1 },
+  { "company": "shared", "question": "Can damaged opened food be returned?", "document": "returns", "line": 2 },
+  { "company": "shared", "question": "When does finance need to approve credit for a large invoice?", "document": "credit", "line": 2 },
+  { "company": "shared", "question": "How do I reset the Wi-Fi router password?", "abstain": true },
+  { "company": "dedicated", "question": "What is the biggest discount on a first order for a new customer?", "document": "discounts", "line": 1 },
+  { "company": "dedicated", "question": "How much can a repeat customer save on an order above 500?", "document": "discounts", "line": 2 },
+  { "company": "dedicated", "question": "Can a buyer bring back unopened goods after three weeks?", "document": "returns", "line": 1 },
+  { "company": "dedicated", "question": "Can damaged opened food be returned?", "document": "returns", "line": 2 },
+  { "company": "dedicated", "question": "When does finance need to approve credit for a large invoice?", "document": "credit", "line": 2 },
+  { "company": "dedicated", "question": "How do I reset the Wi-Fi router password?", "abstain": true }
+]

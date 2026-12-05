@@ -1,0 +1,19 @@
+{
+  "documents": [
+    {
+      "id": "discounts",
+      "name": "discounts.md",
+      "content": "1. New customers may receive up to an 8% discount on their first order with manager approval.\n2. Existing customers may receive up to a 12% discount on orders above 500."
+    },
+    {
+      "id": "returns",
+      "name": "returns.md",
+      "content": "1. Unopened goods may be returned within 14 days with a receipt.\n2. Opened food items cannot be returned unless they were damaged on delivery."
+    },
+    {
+      "id": "credit",
+      "name": "credit.md",
+      "content": "1. Approved business customers receive net 15 credit terms.\n2. Invoices above 750 require finance approval before credit is granted."
+    }
+  ]
+}
